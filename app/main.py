@@ -1,7 +1,11 @@
-from app.rag_piplines.standard_rag_pipline import StandardRAG
-from fastapi import FastAPI
+from fastapi import Depends , FastAPI
+from pyrate_limiter import Duration, Limiter, Rate
+from fastapi_limiter.depends import RateLimiter
 
-retriver_result = StandardRAG.retrieve("What is machine learning?")
+
+
+
+
 app = FastAPI()
 
 # uv run fastapi dev app/main.py
